@@ -723,6 +723,65 @@
                     </div>
                 </div>
 
+                <!-- AI Videos Showcase Carousel -->
+                <div class="mockups-showcase-container mockups-showcase-fit" data-reveal="fade-up">
+                    <div class="mockups-header">
+                        <span class="mockups-tag">نمایشکردنی ڤیدیۆکانی AI</span>
+                        <div class="mockups-nav-btns">
+                            <button class="mockup-btn prev" aria-label="Previous">❮</button>
+                            <button class="mockup-btn next" aria-label="Next">❯</button>
+                        </div>
+                    </div>
+
+                    <div class="mockups-slider-track">
+                        <!-- AI Video 1 -->
+                        <div class="phone-mockup-card active" role="button" tabindex="0"
+                            data-video="assets/world%20gate-ai.contry.mp4">
+                            <div class="phone-frame">
+                                <div class="phone-camera-notch"></div>
+                                <div class="phone-screen">
+                                    <video src="assets/world%20gate-ai.contry.mp4#t=0.5" class="screen-img screen-video"
+                                        muted loop playsinline preload="metadata"></video>
+                                    <div class="play-overlay">
+                                        <div class="play-btn-circle">
+                                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                                <polygon points="5 3 19 12 5 21 5 3" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="phone-caption">
+                                <h4>World Gate • ڤیدیۆی AI</h4>
+                                <span>بەرهەمی زیرەکی دەستکرد</span>
+                            </div>
+                        </div>
+
+                        <!-- AI Video 2 -->
+                        <div class="phone-mockup-card" role="button" tabindex="0"
+                            data-video="assets/kasht%20mo-sanir-ai.mp4">
+                            <div class="phone-frame">
+                                <div class="phone-camera-notch"></div>
+                                <div class="phone-screen">
+                                    <video src="assets/kasht%20mo-sanir-ai.mp4#t=0.5" class="screen-img screen-video"
+                                        muted loop playsinline preload="metadata"></video>
+                                    <div class="play-overlay">
+                                        <div class="play-btn-circle">
+                                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                                <polygon points="5 3 19 12 5 21 5 3" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="phone-caption">
+                                <h4>Kasht Mo • ڤیدیۆی AI</h4>
+                                <span>بەرهەمی زیرەکی دەستکرد</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
 
             </div>
         </section>
@@ -829,6 +888,7 @@
         <div class="lightbox-content">
             <button class="lightbox-close" id="lightboxClose" aria-label="Close modal">✕</button>
             <img src="" alt="Fullscreen Preview" id="lightboxImage">
+            <video id="lightboxVideo" controls playsinline style="display: none;"></video>
             <h4 class="lightbox-caption" id="lightboxCaption"></h4>
         </div>
     </div>

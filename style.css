@@ -1550,6 +1550,45 @@ li {
     backdrop-filter: blur(20px);
 }
 
+.mockups-showcase-fit {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    padding: 36px 40px;
+}
+
+.mockups-showcase-fit .mockups-header {
+    justify-content: center;
+    text-align: center;
+    gap: 32px;
+}
+
+.mockups-showcase-fit .mockups-slider-track {
+    justify-content: center;
+    padding-bottom: 4px;
+}
+
+@media (min-width: 600px) {
+    .mockups-showcase-fit .mockups-nav-btns {
+        display: none;
+    }
+}
+
+@media (max-width: 599px) {
+    .mockups-showcase-fit {
+        width: 100%;
+    }
+
+    .mockups-showcase-fit .mockups-header {
+        justify-content: space-between;
+        text-align: start;
+    }
+
+    .mockups-showcase-fit .mockups-slider-track {
+        justify-content: flex-start;
+    }
+}
+
 .mockups-header {
     display: flex;
     align-items: center;
@@ -2139,12 +2178,14 @@ li {
     transform: scale(1);
 }
 
-.lightbox-content img {
+.lightbox-content img,
+.lightbox-content video {
     max-width: 100%;
     max-height: 75vh;
     border-radius: var(--radius-xl);
     border: 3px solid rgba(139, 187, 146, 0.5);
     box-shadow: 0 0 50px rgba(139, 187, 146, 0.35);
+    background: #000;
 }
 
 .lightbox-caption {

@@ -168,26 +168,39 @@ function initScrollReveal() {
    Mockup Carousel & Slider
    ========================================================================== */
 function initMockupsSlider() {
-    const track = document.getElementById('mockupsTrack');
-    const prevBtn = document.getElementById('prevMockup');
-    const nextBtn = document.getElementById('nextMockup');
-    const cards = document.querySelectorAll('.phone-mockup-card');
+    const containers = document.querySelectorAll('.mockups-showcase-container');
 
-    if (!track || !prevBtn || !nextBtn) return;
+    containers.forEach(container => {
+        const track = container.querySelector('.mockups-slider-track');
+        const prevBtn = container.querySelector('.mockup-btn.prev');
+        const nextBtn = container.querySelector('.mockup-btn.next');
+        const cards = container.querySelectorAll('.phone-mockup-card');
 
-    prevBtn.addEventListener('click', () => {
-        track.scrollBy({ left: 280, behavior: 'smooth' }); // RTL direction
-    });
+        if (track && prevBtn && nextBtn) {
+            prevBtn.addEventListener('click', () => {
+                track.scrollBy({ left: 280, behavior: 'smooth' }); // RTL direction
+            });
 
-    nextBtn.addEventListener('click', () => {
-        track.scrollBy({ left: -280, behavior: 'smooth' });
-    });
+            nextBtn.addEventListener('click', () => {
+                track.scrollBy({ left: -280, behavior: 'smooth' });
+            });
+        }
 
-    // Highlight active card on hover or click
-    cards.forEach(card => {
-        card.addEventListener('mouseenter', () => {
-            cards.forEach(c => c.classList.remove('active'));
-            card.classList.add('active');
+        // Highlight active card on hover and play muted video preview if present
+        cards.forEach(card => {
+            const previewVideo = card.querySelector('.screen-video');
+            card.addEventListener('mouseenter', () => {
+                cards.forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+                if (previewVideo) {
+                    previewVideo.play().catch(() => {});
+                }
+            });
+            card.addEventListener('mouseleave', () => {
+                if (previewVideo) {
+                    previewVideo.pause();
+                }
+            });
         });
     });
 }
@@ -198,6 +211,7 @@ function initMockupsSlider() {
 function initLightbox() {
     const modal = document.getElementById('lightboxModal');
     const modalImg = document.getElementById('lightboxImage');
+    const modalVideo = document.getElementById('lightboxVideo');
     const modalCaption = document.getElementById('lightboxCaption');
     const backdrop = document.getElementById('lightboxBackdrop');
     const closeBtn = document.getElementById('lightboxClose');
@@ -205,20 +219,51 @@ function initLightbox() {
 
     if (!modal || !modalImg || !cards.length) return;
 
+    function openCardModal(card) {
+        const videoSrc = card.getAttribute('data-video');
+        const title = card.querySelector('h4')?.textContent || 'نمونەی کار';
+
+        if (videoSrc && modalVideo) {
+            modalImg.style.display = 'none';
+            modalImg.src = '';
+            modalVideo.style.display = 'block';
+            modalVideo.src = videoSrc;
+            modalCaption.textContent = title;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            modalVideo.play().catch(() => {});
+            return;
+        }
+
+        const img = card.querySelector('img.screen-img');
+        if (img) {
+            if (modalVideo) {
+                modalVideo.pause();
+                modalVideo.style.display = 'none';
+                modalVideo.removeAttribute('src');
+            }
+            modalImg.style.display = 'block';
+            modalImg.src = img.src;
+            modalCaption.textContent = title;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+
     cards.forEach(card => {
-        card.addEventListener('click', (e) => {
+        card.addEventListener('click', () => {
             const externalUrl = card.getAttribute('data-url') || card.getAttribute('href');
             if (externalUrl) {
                 // If the card links to Instagram, allow native navigation in new tab
                 return;
             }
-            const img = card.querySelector('.screen-img');
-            const title = card.querySelector('h4')?.textContent || 'نمونەی کار';
-            if (img) {
-                modalImg.src = img.src;
-                modalCaption.textContent = title;
-                modal.classList.add('active');
-                document.body.style.overflow = 'hidden';
+            openCardModal(card);
+        });
+
+        card.addEventListener('keydown', (e) => {
+            if ((e.key === 'Enter' || e.key === ' ') && !card.getAttribute('href')) {
+                e.preventDefault();
+                openCardModal(card);
             }
         });
     });
@@ -226,6 +271,12 @@ function initLightbox() {
     function closeModal() {
         modal.classList.remove('active');
         document.body.style.overflow = '';
+        if (modalVideo) {
+            modalVideo.pause();
+            modalVideo.removeAttribute('src');
+            modalVideo.load();
+            modalVideo.style.display = 'none';
+        }
     }
 
     if (backdrop) backdrop.addEventListener('click', closeModal);
